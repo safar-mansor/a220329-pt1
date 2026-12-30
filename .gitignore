@@ -1,0 +1,24 @@
+# Database credentials
+**/database.php
+**/db.php
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# API credentials
+**/secrets.php
+**/config.local.php
+**/gemini.php
+
+# Editor settings
+.vscode/
+
+# Backup files
+*.zip
+*.bak
+
+# System files
+Thumbs.db
+.DS_Store
