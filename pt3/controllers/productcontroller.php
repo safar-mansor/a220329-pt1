@@ -1,3 +1,4 @@
+
 <?php
 
 class ProductController extends Controller {
@@ -15,6 +16,9 @@ class ProductController extends Controller {
     public function save() {
         $data = $_POST;
         $this->model->create($data);
+
+        // Toast notification
+        $_SESSION['toast_message'] = "Product created successfully!";
 
         $this->index();
     }
@@ -36,6 +40,9 @@ class ProductController extends Controller {
         $data = $_POST;
         $this->model->update($data);
 
+        // Toast notification
+        $_SESSION['toast_message'] = "Product updated successfully!";
+
         $this->index();
     }
 
@@ -46,6 +53,10 @@ class ProductController extends Controller {
         }
 
         $this->model->delete($id);
+
+        // Toast notification
+        $_SESSION['toast_message'] = "Product deleted successfully!";
+
         $this->index();
     }
 }
