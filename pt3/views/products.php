@@ -179,13 +179,13 @@ ob_start();
                                     </a>
 
                                     <!-- Product Image Modal Button -->
-                                    <button type="button"
-                                            class="btn btn-sm btn-info text-white"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#imageModal<?= htmlspecialchars($product['fld_product_num']) ?>"
-                                            title="View Product Image">
+                                    <a href="#" class="btn btn-sm btn-info text-white"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#imageModal"
+                                        data-image="<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>"
+                                        data-product="<?= htmlspecialchars($product['fld_product_num']) ?> - <?= htmlspecialchars($product['fld_product_name']) ?>">
                                         <i class="bi bi-image"></i>
-                                    </button>
+                                    </a>
 
                                     <a href="<?= BASE_URL ?>productcontroller/delete/<?= $product['fld_product_num'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
                                         <i class="bi bi-trash"></i>
@@ -204,51 +204,56 @@ ob_start();
     </div>
 </div>
 
-<!-- Product Image Modals -->
-<?php foreach ($products ?? [] as $product): ?>
+<!-- Product Image Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel">Product Image</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
 
-    <div class="modal fade"
-         id="imageModal<?= htmlspecialchars($product['fld_product_num']) ?>"
-         tabindex="-1"
-         aria-hidden="true">
+            <div class="modal-body text-center">
+                <img id="modalImage" src="" alt="Product image" class="img-fluid rounded" style="max-height: 70vh;">
+                <p id="modalNoImage" class="text-muted d-none mt-3">No image available for this product.</p>
+            </div>
 
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h5 class="modal-title">
-                        <?= htmlspecialchars($product['fld_product_name']) ?>
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-
-                <div class="modal-body text-center">
-
-                    <?php if (!empty($product['fld_product_image'])): ?>
-
-                        <img src="<?= BASE_URL ?>images/<?= htmlspecialchars($product['fld_product_image']) ?>"
-                             class="img-fluid rounded"
-                             alt="<?= htmlspecialchars($product['fld_product_name']) ?>">
-
-                    <?php else: ?>
-
-                        <p class="text-muted">No image available.</p>
-
-                    <?php endif; ?>
-
-                </div>
-
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        Close
-                    </button>
-                </div>
-
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
+</div>
 
-<?php endforeach; ?>
+<!-- JavaScript for Product Image Modal -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const imageModal = document.getElementById('imageModal');
+    if (!imageModal) return;
+
+    imageModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget; // the button that opened the modal
+        const imageFile = button.getAttribute('data-image');
+        const productLabel = button.getAttribute('data-product');
+
+        const modalImage = document.getElementById('modalImage');
+        const modalNoImage = document.getElementById('modalNoImage');
+        const modalTitle = document.getElementById('imageModalLabel');
+
+        modalTitle.textContent = productLabel || 'Product Image';
+
+        if (imageFile && imageFile.trim() !== '') {
+            modalImage.src = '<?= BASE_URL ?>images/' + imageFile;
+            modalImage.classList.remove('d-none');
+            modalNoImage.classList.add('d-none');
+        } else {
+            modalImage.src = '';
+            modalImage.classList.add('d-none');
+            modalNoImage.classList.remove('d-none');
+        }
+    });
+});
+</script>
 
 <?php
 $content = ob_get_clean();
