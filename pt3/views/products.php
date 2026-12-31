@@ -1,3 +1,4 @@
+
 <?php
 ob_start();
 ?>
@@ -30,19 +31,32 @@ ob_start();
             <?php if (isset($aproduct)): ?>
                 <input type="hidden" name="original_product_num" value="<?php echo htmlspecialchars($aproduct['fld_product_num']); ?>">
             <?php endif; ?>
+
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="pid" class="form-label">Product ID <span class="text-danger">*</span></label>
                     <input name="product_num" id="pid" type="text" class="form-control" placeholder="Enter Product ID" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_num']) : ''; ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the product ID.
+                    </div>
                 </div>
+
                 <div class="col-md-3">
                     <label for="name" class="form-label">Name <span class="text-danger">*</span></label>
                     <input name="product_name" id="name" type="text" class="form-control" placeholder="Enter Product Name" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_name']) : ''; ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the product name.
+                    </div>
                 </div>
+
                 <div class="col-md-3">
                     <label for="price" class="form-label">Price <span class="text-danger">*</span></label>
                     <input name="product_price" id="price" type="number" class="form-control" placeholder="Enter Price" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_price']) : ''; ?>" required min="0" step="0.01">
+                    <div class="invalid-feedback">
+                        Please enter a valid price (0 or more).
+                    </div>
                 </div>
+
                 <div class="col-md-3">
                     <label for="brand" class="form-label">Brand <span class="text-danger">*</span></label>
                     <?php
@@ -55,6 +69,9 @@ ob_start();
                             <option value="<?= htmlspecialchars($brand) ?>" <?= $selectedBrand === $brand ? 'selected' : '' ?>><?= htmlspecialchars($brand) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a brand.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
@@ -69,6 +86,9 @@ ob_start();
                             <option value="<?= htmlspecialchars($texture) ?>" <?= $selectedTexture === $texture ? 'selected' : '' ?>><?= htmlspecialchars($texture) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a texture.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
@@ -83,12 +103,19 @@ ob_start();
                             <option value="<?= htmlspecialchars($weight) ?>" <?= $selectedWeight == $weight ? 'selected' : '' ?>><?= htmlspecialchars($weight) ?> gsm</option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a weight.
+                    </div>
                 </div>
 
                 <div class="col-md-3">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger">*</span></label>
                     <input name="product_quantity" id="quantity" type="number" class="form-control" placeholder="Enter Quantity" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_quantity']) : ''; ?>" required min="0">
+                    <div class="invalid-feedback">
+                        Please enter a quantity (0 or more).
+                    </div>
                 </div>
+
                 <div class="col-md-3">
                     <label for="product_image" class="form-label">Image</label>
                     <input name="product_image" id="product_image" type="text" class="form-control" placeholder="Enter image filename" value="<?php echo isset($aproduct) ? htmlspecialchars($aproduct['fld_product_image']) : ''; ?>">
