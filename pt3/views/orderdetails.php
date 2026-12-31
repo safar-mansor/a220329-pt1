@@ -25,7 +25,7 @@ ob_start();
         <h5 class="mb-3"><i class="bi bi-cart-plus text-primary me-2"></i><?= isset($adetail) ? 'Edit Product' : 'Add Product' ?></h5>
         <hr>
 
-        <form action="<?= BASE_URL ?>orderdetailcontroller/<?= isset($adetail) ? 'update' : 'save' ?>" method="post" class="needs-validation">
+        <form action="<?= BASE_URL ?>orderdetailcontroller/<?= isset($adetail) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
 
             <input type="hidden" name="order_num" value="<?= htmlspecialchars($order['fld_order_num']) ?>">
 
@@ -41,12 +41,20 @@ ob_start();
                         <?php endforeach; ?>
 
                     </select>
+
+                    <div class="invalid-feedback">
+                        Please select a product.
+                    </div>
                 </div>
 
                 <div class="col-md-4">
                     <label for="quantity" class="form-label">Quantity <span class="text-danger" aria-hidden="true">*</span></label>
 
                     <input name="quantity" id="quantity" type="number" class="form-control" min="1" value="<?= htmlspecialchars($adetail['fld_order_detail_quantity'] ?? '1') ?>" required>
+
+                    <div class="invalid-feedback">
+                        Please enter a quantity of at least 1.
+                    </div>
                 </div>
             </div>
 

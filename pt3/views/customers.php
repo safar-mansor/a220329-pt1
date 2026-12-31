@@ -1,3 +1,4 @@
+
 <!--
 Matric Number: A220329
 Name: Abdul Safar Bin Mansor
@@ -34,15 +35,24 @@ ob_start();
             <?php if (isset($acustomer)): ?>
                 <input type="hidden" name="original_customer_num" value="<?php echo htmlspecialchars($acustomer['fld_customer_num']); ?>">
             <?php endif; ?>
+
             <div class="row g-3">
                 <div class="col-md-3">
                     <label for="customer_num" class="form-label">Customer ID <span class="text-danger">*</span></label>
                     <input name="customer_num" id="customer_num" type="text" class="form-control" placeholder="Enter Customer ID" value="<?php echo isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_num']) : ''; ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the customer ID.
+                    </div>
                 </div>
+
                 <div class="col-md-3">
                     <label for="customer_name" class="form-label">Name <span class="text-danger">*</span></label>
                     <input name="customer_name" id="customer_name" type="text" class="form-control" placeholder="Enter Customer Name" value="<?php echo isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_name']) : ''; ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the customer name.
+                    </div>
                 </div>
+
                 <div class="col-md-3">
                     <label for="customer_gender" class="form-label">Gender <span class="text-danger">*</span></label>
                     <?php
@@ -55,14 +65,25 @@ ob_start();
                             <option value="<?= htmlspecialchars($gender) ?>" <?= $selectedGender === $gender ? 'selected' : '' ?>><?= htmlspecialchars($gender) ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <div class="invalid-feedback">
+                        Please select a gender.
+                    </div>
                 </div>
+
                 <div class="col-md-3">
                     <label for="customer_phone" class="form-label">Phone <span class="text-danger">*</span></label>
                     <input name="customer_phone" id="customer_phone" type="text" class="form-control" placeholder="Enter Phone Number" value="<?php echo isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_phone']) : ''; ?>" required>
+                    <div class="invalid-feedback">
+                        Please enter the phone number.
+                    </div>
                 </div>
+
                 <div class="col-md-3">
                     <label for="register_date" class="form-label">Register Date <span class="text-danger">*</span></label>
                     <input name="customer_register_date" id="register_date" type="date" class="form-control" value="<?php echo isset($acustomer) ? htmlspecialchars($acustomer['fld_customer_register_date']) : ''; ?>" required>
+                    <div class="invalid-feedback">
+                        Please select a register date.
+                    </div>
                 </div>
             </div>
 

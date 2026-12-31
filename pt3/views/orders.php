@@ -32,7 +32,7 @@ ob_start();
 
         <hr>
 
-        <form action="<?= BASE_URL ?>ordercontroller/<?= isset($anorder) ? 'update' : 'save' ?>" method="post" class="needs-validation">
+        <form action="<?= BASE_URL ?>ordercontroller/<?= isset($anorder) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
 
             <?php if (isset($anorder)): ?>
                 <input type="hidden" name="order_num" value="<?= htmlspecialchars($anorder['fld_order_num']) ?>">
@@ -45,8 +45,16 @@ ob_start();
                     </label>
 
                     <input name="order_date" id="order_date" type="date"
-                           class="form-control"
-                           value="<?= htmlspecialchars($orderDate) ?>" required>
+       class="form-control"
+       value="<?= htmlspecialchars($orderDate) ?>"
+       min="2021-01-01"
+       max="<?= date('Y-m-d') ?>"
+       required>
+
+                    <div class="invalid-feedback">
+    Please enter a valid order date from 2021 until today.
+</div>
+
                 </div>
 
                 <div class="col-md-4">
@@ -67,6 +75,10 @@ ob_start();
                         <?php endforeach; ?>
 
                     </select>
+
+                    <div class="invalid-feedback">
+                        Please select a staff member.
+                    </div>
                 </div>
 
                 <div class="col-md-4">
@@ -87,6 +99,10 @@ ob_start();
                         <?php endforeach; ?>
 
                     </select>
+
+                    <div class="invalid-feedback">
+                        Please select a customer.
+                    </div>
                 </div>
             </div>
 
