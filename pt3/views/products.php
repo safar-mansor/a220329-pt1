@@ -28,6 +28,7 @@ ob_start();
         <hr>
 
         <form action="<?= BASE_URL ?>productcontroller/<?= isset($aproduct) ? 'update' : 'save' ?>" method="post" class="needs-validation" novalidate>
+
             <?php if (isset($aproduct)): ?>
                 <input type="hidden" name="original_product_num" value="<?php echo htmlspecialchars($aproduct['fld_product_num']); ?>">
             <?php endif; ?>
@@ -163,6 +164,7 @@ ob_start();
                         <th>Actions</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     <?php if (!empty($products)): ?>
                         <?php foreach ($products as $product): ?>
@@ -175,9 +177,16 @@ ob_start();
                                     <a href="<?= BASE_URL; ?>productcontroller/edit/<?php echo htmlspecialchars($product['fld_product_num']); ?>" class="btn btn-sm btn-warning">
                                         <i class="bi bi-pencil"></i>
                                     </a>
-                                    <a href="<?= BASE_URL ?>images/<?= htmlspecialchars($product['fld_product_image'] ?? '') ?>" target="_blank" class="btn btn-sm btn-info text-white">
+
+                                    <!-- Product Image Modal Button -->
+                                    <button type="button"
+                                            class="btn btn-sm btn-info text-white"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#imageModal<?= htmlspecialchars($product['fld_product_num']) ?>"
+                                            title="View Product Image">
                                         <i class="bi bi-image"></i>
-                                    </a>
+                                    </button>
+
                                     <a href="<?= BASE_URL ?>productcontroller/delete/<?= $product['fld_product_num'] ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure to delete?');">
                                         <i class="bi bi-trash"></i>
                                     </a>
@@ -194,6 +203,52 @@ ob_start();
         </div>
     </div>
 </div>
+
+<!-- Product Image Modals -->
+<?php foreach ($products ?? [] as $product): ?>
+
+    <div class="modal fade"
+         id="imageModal<?= htmlspecialchars($product['fld_product_num']) ?>"
+         tabindex="-1"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <?= htmlspecialchars($product['fld_product_name']) ?>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body text-center">
+
+                    <?php if (!empty($product['fld_product_image'])): ?>
+
+                        <img src="<?= BASE_URL ?>images/<?= htmlspecialchars($product['fld_product_image']) ?>"
+                             class="img-fluid rounded"
+                             alt="<?= htmlspecialchars($product['fld_product_name']) ?>">
+
+                    <?php else: ?>
+
+                        <p class="text-muted">No image available.</p>
+
+                    <?php endif; ?>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+<?php endforeach; ?>
 
 <?php
 $content = ob_get_clean();
